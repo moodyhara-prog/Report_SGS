@@ -6,13 +6,20 @@ import shutil
 from pathlib import Path
 
 from . import ErroControle, controle_ri as C, leitura, regras, xlsx_patch
-from .util import RE_RI, br, data, norm, pacotes, periodo, reais, txt
+from .util import RE_RI, br, curto, data, norm, pacotes, periodo, reais, txt
 
 
 class Plano:
     def __init__(self):
         self.textos, self.avisos, self.master, self.ri, self.novos_ri, self.mover = [], [], {}, {}, [], []
         self.mensagem = ""
+
+
+LIMITE = 259  # tamanho máximo de caminho no Windows
+
+
+def _longo(p):
+    return len(str(Path(p).absolute())) > LIMITE
 
 
 def _limpo(s):
@@ -71,6 +78,10 @@ class Controle:
         self.estado()
         p = Plano()
         f(p, d)
+        for _, x in p.mover:
+            if _longo(x):
+                raise ErroControle(f"O caminho do arquivo passa de {LIMITE} caracteres e o Windows não aceita. "
+                                   "Mova a pasta do sistema para um local de nome mais curto.")
         return p
 
     def _rel(self, chave):
@@ -186,6 +197,8 @@ class Controle:
         S = lambda c, v: p.master.__setitem__(("RELATORIOS", f"{c}{lin}"), v)
         nome = f"{num} REV{rev:02d} - {_limpo(r['forn'])} - {_limpo(r['inspetor'])} - {self._periodo_arq(r['datas'])}.pdf"
         destino = self.base / "RELATORIOS" / _limpo(r["inspetor"]) / f"Semana {_semana(fim):02d}" / _limpo(r["forn"]) / nome
+        if _longo(destino):
+            destino = destino.with_name(nome.replace(_limpo(r["inspetor"]), _limpo(curto(r["inspetor"]))))
         if destino.exists():
             raise ErroControle(f"Já existe {nome} na pasta. Se for versão nova, aumente a revisão.")
         rel = destino.relative_to(self.base).as_posix()

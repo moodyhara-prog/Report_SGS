@@ -248,3 +248,18 @@ def test_trocar_inspetor_data_e_incluir_diaria(ctl):
     r = next(x for x in ctl.m["diarias"] if x["relatorio"])
     with pytest.raises(ErroControle, match="ligada ao relatório"):
         ctl.planejar("diaria", {"id": r["id"], "inspetor": "Fulano Novo Teste"})
+
+
+def test_caminho_longo(ctl, monkeypatch):
+    from salobo import acoes
+    r = next(x for x in ctl.estado()["relatorios"] if x["pacote"] == "PF-9006" and not x["ri"])
+    faz(ctl, "entregar", ri="RI-9928SA-Q-00002", ids=r["ids"], data="2026-12-01", forcar=True)
+    pdf(ctl.entrada / "RI-9928SA-Q-00002.pdf", "RI-9928SA-Q-00002")
+    d = dict(arquivo="RI-9928SA-Q-00002.pdf", num="RI-9928SA-Q-00002", rev="0", data="2026-12-22", conferido=True, forcar=True)
+    cheio = ctl.planejar("receber", d).mover[0][1]
+    monkeypatch.setattr(acoes, "LIMITE", len(str(cheio.absolute())) - 1)
+    menor = ctl.planejar("receber", d).mover[0][1]
+    assert menor.parent == cheio.parent and len(menor.name) < len(cheio.name)
+    monkeypatch.setattr(acoes, "LIMITE", 40)
+    with pytest.raises(ErroControle, match="Windows"):
+        ctl.planejar("receber", d)
