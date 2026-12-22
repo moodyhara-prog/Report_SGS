@@ -75,7 +75,8 @@ def carregar(caminho):
                                   "tipo": txt(r[4]), "desc": txt(r[5]), "valor": _num(r[6]) or 0.0,
                                   "comprovante": txt(r[7]).upper() == "SIM"})
     m["livre"] = {a: next((i for i, r in linhas(a, 4) if not txt(r[c]) and not txt(r[2])), None)
-                  for a, c in (("RELATORIOS", 0), ("DESPESAS", 1))}
+                  for a, c in (("RELATORIOS", 0), ("DESPESAS", 1), ("PROGRAMACAO", 1))}
+    m["livre"]["CADASTRO"] = next((i for i, r in linhas("CADASTRO", 2) if not txt(r[1])), None)
     m["bms"] = {int(r[0]): {"linha": i, "postado": data(r[11]), "protocolo": txt(r[12]), "aprovado": data(r[14]),
                             "nf": txt(r[17]), "pago": data(r[19])}
                 for i, r in linhas("BM_CONTROLE", 23) if _num(r[0])}

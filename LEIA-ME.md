@@ -21,6 +21,7 @@ Entregue um RI à visita do RD. O RD continua valendo até você receber o PDF c
 
 ## Segurança
 - Feche a MASTER e o controle de RI no Excel antes de gravar.
+- Para trocar inspetor ou data de uma visita, use **Conferência → Editar**. Para uma visita nova, **Hoje → Incluir diária**.
 - Toda gravação mostra prévia e faz backup em BACKUPS. `historico.txt` registra o que mudou.
 - O sistema só grava células de digitação da MASTER; nunca fórmulas.
 - PAINEL_COORDENACAO.html tem valores: uso interno. PAINEL_EQUIPE.html não tem valores.

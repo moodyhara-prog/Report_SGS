@@ -42,6 +42,8 @@ def fazer_master(p):
         poe("PROGRAMACAO", i, B=d, C=t, E=p_, F=n, G="Diária + Deslocamento", H=st, M=r)
     poe("RELATORIOS", 7, A="RD-" + T1 + "-001", B=1, C=T1, E=A, F="13/11", G=D(2026, 11, 13), I="SIM", J=D(2026, 11, 20), N="Comentado")
     poe("DESPESAS", 7, B="T-EXEMPLO", C=D(2026, 1, 1), G=100, H="SIM")
+    for i in range(7, 20):
+        poe("CADASTRO", i, A=i - 6)
     for n in range(1, 5):
         poe("BM_CONTROLE", 6 + n, A=n)
     wb.save(p)

@@ -227,3 +227,24 @@ def test_lote_de_status(ctl):
     assert ctl.estado()["bms"][1]["exec"] == 1 and "STATUS" not in ctl.A["linhas"][3]["pend"]
     with pytest.raises(ErroControle):
         ctl.planejar("lote", {"itens": []})
+
+
+def test_trocar_inspetor_data_e_incluir_diaria(ctl):
+    ctl.estado()
+    k = next(x for x in ctl.m["diarias"] if not x["relatorio"] and x["status"] == "Agendado")
+    n = len(ctl.m["diarias"])
+    faz(ctl, "diaria", id=k["id"], inspetor="Fulano Novo Teste", data="2026-12-28")
+    ctl.estado()
+    z = next(x for x in ctl.m["diarias"] if x["id"] == k["id"])
+    assert z["inspetor"] == "Fulano Novo Teste" and z["data"] == dt.date(2026, 12, 28)
+    assert ctl.m["inspetores"].count("Fulano Novo Teste") == 1
+    with pytest.raises(ErroControle, match="parece ser"):
+        ctl.planejar("nova", {"id": k["id"], "inspetor": "Fulano Teste", "data": "2026-12-30"})
+    faz(ctl, "nova", id=k["id"], inspetor="Fulano Novo Teste", data="2026-12-30")
+    ctl.estado()
+    assert len(ctl.m["diarias"]) == n + 1 and ctl.m["diarias"][-1]["ticket"] == k["ticket"]
+    with pytest.raises(ErroControle, match="já está"):
+        ctl.planejar("nova", {"id": k["id"], "inspetor": "Fulano Novo Teste", "data": "2026-12-30"})
+    r = next(x for x in ctl.m["diarias"] if x["relatorio"])
+    with pytest.raises(ErroControle, match="ligada ao relatório"):
+        ctl.planejar("diaria", {"id": r["id"], "inspetor": "Fulano Novo Teste"})

@@ -65,7 +65,7 @@ class Controle:
     # ---------- planejamento
     def planejar(self, nome, d):
         f = {"entregar": self._entregar, "liberar": self._liberar, "receber": self._receber, "enviar": self._enviar,
-             "diaria": self._diaria, "lote": self._lote, "despesa": self._despesa, "importar_ri": self._importar, "postar": self._postar}.get(nome)
+             "diaria": self._diaria, "nova": self._nova, "lote": self._lote, "despesa": self._despesa, "importar_ri": self._importar, "postar": self._postar}.get(nome)
         if not f:
             raise ErroControle("Ação desconhecida.")
         self.estado()
@@ -261,8 +261,25 @@ class Controle:
                 raise ErroControle(f"A diária está ligada ao relatório {k['relatorio']}. Desfaça a entrega do número antes.")
             p.master[("PROGRAMACAO", f"H{k['linha']}")] = s
             p.textos.append(f"{k['forn']} {br(k['data'])}: {k['status']} → {s}.")
-            if s == "Remarcado":
-                p.avisos.append("Lance a nova data em outra linha da aba PROGRAMACAO.")
+            if s == "Remarcado" and not txt(d.get("data")):
+                p.avisos.append("Use Incluir diária para lançar a nova data.")
+        n = self._inspetor(p, d.get("inspetor")) if txt(d.get("inspetor")) else k["inspetor"]
+        q = _data(d.get("data") or k["data"], "Data da visita", self.hoje, futuro=True)
+        if n != k["inspetor"] or q != k["data"]:
+            if k["relatorio"]:
+                raise ErroControle(f"A diária está ligada ao relatório {k['relatorio']}. Desfaça a entrega do número antes de trocar inspetor ou data.")
+            if (s or k["status"]) == "Executado" and q > self.hoje:
+                raise ErroControle("A data da diária ainda não chegou.")
+            self._agenda(p, n, q, k["id"])
+            if n != k["inspetor"]:
+                p.master[("PROGRAMACAO", f"F{k['linha']}")] = n
+                p.textos.append(f"{k['forn']} {br(q)}: inspetor {k['inspetor'] or '(sem inspetor)'} → {n}.")
+                cv = self.m["convocacoes"].get(k["ticket"])
+                if cv and (not cv["inspetor"] or sum(x["ticket"] == k["ticket"] for x in self.m["diarias"]) == 1):
+                    p.master[("CONVOCACAO", f"M{cv['linha']}")] = n
+            if q != k["data"]:
+                p.master[("PROGRAMACAO", f"B{k['linha']}")] = q
+                p.textos.append(f"{k['forn']}: data {br(k['data'])} → {br(q)}.")
         if txt(d.get("previsto")) != "":
             v = self._valor(d["previsto"], zero=True)
             if v != k["previsto"]:
@@ -270,6 +287,48 @@ class Controle:
                 p.textos.append(f"{k['forn']} {br(k['data'])}: despesa prevista {reais(v)}.")
         if not p.textos:
             raise ErroControle("Nada para alterar.")
+
+    def _inspetor(self, p, v):
+        """Devolve o nome como está no CADASTRO; nome novo entra lá para as listas e o BM o reconhecerem."""
+        n = " ".join(txt(v).split())
+        for x in self.m["inspetores"]:
+            if norm(x) == norm(n):
+                return x
+        t = set(norm(n).split())
+        if len(t) < 2:
+            raise ErroControle("Informe nome e sobrenome do inspetor.")
+        perto = next((x for x in self.m["inspetores"] if t <= set(norm(x).split())), None)
+        if perto:
+            raise ErroControle(f"{n} parece ser {perto}. Escolha o nome da lista.")
+        i = self.m["livre"]["CADASTRO"]
+        if not i or i > 56:
+            raise ErroControle("A aba CADASTRO da MASTER está cheia.")
+        p.master[("CADASTRO", f"B{i}")] = n
+        p.master[("CADASTRO", f"D{i}")] = "Validar cadastro"
+        p.textos.append(f"Novo inspetor no CADASTRO: {n} (Validar cadastro).")
+        return n
+
+    def _agenda(self, p, n, q, menos=None):
+        for x in self.m["diarias"]:
+            if x["id"] != menos and x["data"] == q and x["inspetor"] == n and x["status"] in ("Agendado", "Executado"):
+                p.avisos.append(f"{n} já tem visita em {br(q)}: {x['forn']}.")
+
+    def _nova(self, p, d):
+        k = next((x for x in self.m["diarias"] if x["id"] == int(d.get("id") or 0)), None)
+        if not k:
+            raise ErroControle("Escolha a convocação.")
+        n = self._inspetor(p, d.get("inspetor"))
+        q = _data(d.get("data"), "Data da visita", self.hoje, futuro=True)
+        if any(x["ticket"] == k["ticket"] and x["data"] == q and x["inspetor"] == n
+               and x["status"] in ("Agendado", "Executado") for x in self.m["diarias"]):
+            raise ErroControle("Esta diária já está na MASTER.")
+        i = self.m["livre"]["PROGRAMACAO"]
+        if not i or i > 306:
+            raise ErroControle("A aba PROGRAMACAO da MASTER está cheia.")
+        self._agenda(p, n, q)
+        for c, v in zip("BCEFGH", (q, k["ticket"], k["pacote"], n, k["tipo"], "Agendado")):
+            p.master[("PROGRAMACAO", f"{c}{i}")] = v
+        p.textos.append(f"Nova diária: {br(q)} · {k['forn']} {k['pacote']} · {n} · {k['ticket']} · Agendado.")
 
     def _lote(self, p, d):
         if not d.get("itens"):
