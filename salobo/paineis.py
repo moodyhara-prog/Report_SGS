@@ -33,7 +33,7 @@ def equipe(modelo, A, m):
     D, n = json.JSONDecoder().raw_decode(h[i:])
     S = {"Executado": "Executado", "Cancelado": "Cancelado", "Remarcado": "Remarcado"}
     hoje, nome = A["hoje"], lambda x: norm(curto(x)).title()
-    D["asof"], D["inicio_contrato"] = hoje, m["param"]["inicio_bm"]
+    D["asof"] = hoje
     D["bm"]["referencia"] = {"numero": 1, "inicio": m["param"]["inicio_bm"]}
     num = lambda r: r["ri"] if r["ri"] and not r["adequar"] else r["rd"]
     rel = {k: r for r in A["relatorios"] for k in r["ids"]}
