@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Controle de RI e BM · Vale Salobo · SGS</title>
+<style>
+:root{color-scheme:light;--bg:#f3f5f8;--s1:#fff;--s2:#f7f8fa;--line:#e3e6eb;--line2:#c9ced6;--t1:#191919;--t2:#5a616b;
+--blue:#1b64be;--org:#f26b21;--vale:#007e7a;--good:#0a7a1c;--warn:#946500;--crit:#c22f30;--goodb:#e7f5ea;--warnb:#fdf3dc;--critb:#fcebeb;--blueb:#e8f1fc}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1114;--s1:#181a1e;--s2:#1f2227;--line:#2a2e35;--line2:#444a54;--t1:#eef0f2;--t2:#a8aeb8;
+--blue:#6aabf1;--vale:#2fb5ae;--good:#3ec257;--warn:#e0a400;--crit:#f07f80;--goodb:#14301b;--warnb:#332a10;--critb:#3a1c1d;--blueb:#17293f}}
+[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t1);font:14px/1.45 "Segoe UI",system-ui,Roboto,Arial,sans-serif}
+.band{height:4px;background:linear-gradient(90deg,var(--org) 0 50%,#007e7a 50% 100%)}
+header{background:var(--s1);border-bottom:1px solid var(--line)}.in{max-width:1440px;margin:0 auto;padding:0 24px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:14px;flex-wrap:wrap}h1{font-size:20px;margin:0}
+.sub{color:var(--t2);font-size:12.5px}nav{display:flex;gap:2px;margin-top:10px;overflow-x:auto}
+nav button{border:0;background:none;color:var(--t2);font:inherit;padding:10px 14px;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+nav button[aria-selected=true]{color:var(--t1);font-weight:600;border-color:var(--org)}
+nav .n{background:var(--critb);color:var(--crit);border-radius:9px;padding:1px 7px;font-size:11.5px;margin-left:5px;font-weight:600}
+main{max-width:1440px;margin:0 auto;padding:18px 24px 60px}.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:16px}
+.k,.card{background:var(--s1);border:1px solid var(--line);border-radius:10px}.k{padding:13px 16px}.k b{display:block;font-size:25px;font-weight:650;font-variant-numeric:tabular-nums;margin:2px 0}
+.k span,.k small{color:var(--t2);font-size:12.5px}.card{padding:16px 18px;margin-bottom:16px}h2{font-size:15.5px;margin:0 0 2px}.cs{color:var(--t2);font-size:12.5px;margin:0 0 12px}
+.g2{display:grid;grid-template-columns:3fr 2fr;gap:16px;align-items:start}.g2>*{min-width:0}@media(max-width:1000px){.g2{grid-template-columns:1fr}}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}th{text-align:left;color:var(--t2);font-weight:600;font-size:12px;border-bottom:1px solid var(--line2);padding:7px 10px 7px 0;white-space:nowrap}
+td{border-bottom:1px solid var(--line);padding:8px 10px 8px 0;vertical-align:top}td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mono{font-family:Consolas,Menlo,monospace;font-size:12.5px;white-space:nowrap}.nw{white-space:nowrap}td small{color:var(--t2);display:block}
+.b{display:inline-block;border-radius:6px;padding:1px 8px;font-size:12px;white-space:nowrap;background:var(--s2);border:1px solid var(--line2)}
+.b.g{background:var(--goodb);color:var(--good);border-color:transparent}.b.w{background:var(--warnb);color:var(--warn);border-color:transparent}.b.c{background:var(--critb);color:var(--crit);border-color:transparent}.b.a{background:var(--blueb);color:var(--blue);border-color:transparent}
+.bt{font-family:"Segoe UI",system-ui,Roboto,Arial,sans-serif;font-size:13px;border:1px solid var(--line2);background:var(--s1);color:var(--t1);border-radius:7px;padding:5px 11px;cursor:pointer;white-space:nowrap}.bt:hover{background:var(--s2)}
+.bt.p{background:#1b64be;border-color:#1b64be;color:#fff;font-weight:600}.bt:disabled{opacity:.5;cursor:default}.ro .act{display:none!important}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.fl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center}select,input,textarea{font:inherit;font-size:13px;color:var(--t1);background:var(--s1);border:1px solid var(--line2);border-radius:7px;padding:6px 9px;max-width:100%}
+.dots{display:flex;gap:3px}.dots i{width:22px;height:8px;border-radius:3px;background:var(--line2)}.dots i.on{background:var(--vale)}.dots i.stop{background:var(--org)}
+.lst{list-style:none;margin:0;padding:0}.lst li{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;border-bottom:1px solid var(--line);padding:9px 0}.lst li:last-child{border:0}
+details{border-top:1px solid var(--line)}details:first-of-type{border:0}summary{cursor:pointer;padding:10px 0;display:flex;gap:10px;align-items:center}summary::before{content:"▸";color:var(--t2)}details[open]>summary::before{content:"▾"}summary .sp{flex:1}
+.av{border-radius:8px;padding:9px 13px;margin-bottom:12px;background:var(--warnb);color:var(--warn)}.av.c{background:var(--critb);color:var(--crit)}
+dialog{border:1px solid var(--line2);border-radius:12px;background:var(--s1);color:var(--t1);width:min(640px,94vw);padding:20px 22px;max-height:90vh;overflow:auto}dialog::backdrop{background:rgba(10,15,25,.5)}
+dialog label{display:block;font-size:12.5px;color:var(--t2);margin:11px 0 3px}dialog label.ck{display:flex;gap:8px;color:var(--t1);font-size:13.5px;align-items:flex-start}dialog select,dialog input:not([type=checkbox]),dialog textarea{width:100%}
+.ft{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}.pv{background:var(--s2);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin-top:12px}.pv ul{margin:4px 0;padding-left:18px}
+.vz{color:var(--t2);padding:12px 0}iframe{width:100%;height:calc(100vh - 150px);border:1px solid var(--line);border-radius:10px;background:var(--s1)}.tot td{font-weight:650;border-top:2px solid var(--line2)}
+@media print{nav,.act,.fl{display:none!important}}
+</style></head><body>
+<header><div class="band"></div><div class="in"><div class="hd"><div><h1>Controle de RI, relatórios e BM</h1><div class="sub" id="sub"></div></div>
+<div class="act"><button class="bt" onclick="location.reload()">Reler pasta e planilhas</button></div></div><nav id="nav" role="tablist"></nav></div></header>
+<main id="m"></main><dialog id="dl"></dialog>
+<script>
+"use strict";
+const X=/*DADOS*/null,A=X.A,E=X.entrada,T=A.textos;
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const br=s=>s?s.slice(8)+"/"+s.slice(5,7)+"/"+s.slice(0,4):"",dm=s=>s?s.slice(8)+"/"+s.slice(5,7):"";
+const rs=v=>(v??0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"}),bmN=n=>"BM "+String(n).padStart(2,"0"),nm=i=>A.nomes[i]||i||"Sem inspetor";
+const pl=(n,a,b)=>n+" "+(n===1?a:b),sum=(l,f)=>l.reduce((s,x)=>s+f(x),0);
+const CB=A.cobranca,bmsC=A.bms.filter(b=>CB.bms.includes(b.bm)),naCob=p=>CB.bms.includes(p.bm)&&p.data<=CB.corte;
+const REL=Object.fromEntries(A.relatorios.map(r=>[r.chave,r])),LIN=Object.fromEntries(A.linhas.map(l=>[l.id,l]));
+const semRI=A.relatorios.filter(r=>!r.ri).sort((a,b)=>b.datas.at(-1).localeCompare(a.datas.at(-1)));
+const feitosSem=semRI.filter(r=>r.status!=="Agendado");
+const cls={"Disponível":"","Número enviado":"a","Recebido":"w","Enviado ao cliente":"g","Sem número":"c"};
+const bg=(t,c)=>`<span class="b ${c||""}">${esc(t)}</span>`,et=t=>bg(t,cls[t]);
+if(!X.token)document.body.classList.add("ro");
+$("#sub").textContent=`SGS · Coordenação Técnica · Vale Salobo · atualizado em ${X.gerado}`+(X.token?"":" · somente consulta: use ABRIR PAINEL para registrar");
+const F={ris:"",rip:"",riq:"",cbm:"",ci:"",cp:"1",rs:""};
+const kpi=(l,v,n)=>`<div class="k"><span>${l}</span><b>${v}</b><small>${n}</small></div>`;
+const vazio=t=>`<div class="vz">${t}</div>`;
+const tab=(h,r,v)=>r.length?`<div class="tw"><table><tr>${h.map(x=>x[0]==="#"?`<th class="r">${x.slice(1)}</th>`:`<th>${x}</th>`).join("")}</tr>${r.join("")}</table></div>`:vazio(v||"Nada por aqui.");
+const op=(l,s,v0)=>(v0!=null?`<option value="">${v0}</option>`:"")+l.map(x=>{const[v,t]=Array.isArray(x)?x:[x,x];return`<option value="${esc(v)}" ${String(v)===String(s)?"selected":""}>${esc(t)}</option>`}).join("");
+
+function hoje(){
+ const P=A.pendencias,bl=P.filter(p=>p.bloqueia),tt=sum(bmsC,b=>b.total),li=sum(bmsC,b=>b.liberado),blc=bl.filter(naCob);
+ const livres=A.ris.filter(r=>r.status==="Disponível").length,falt=sum(A.saldo,s=>s.faltam_agora);
+ const g=c=>P.filter(p=>p.cod===c);
+ const blk=(cs)=>cs.filter(c=>g(c).length).map((c,i)=>{const l=g(c).sort((a,b)=>b.data.localeCompare(a.data));
+  return`<details ${i===0&&T[c].b?"open":""}><summary>${bg(l.length,T[c].b?"c":"w")}<b>${T[c].t}</b><span class="sp"></span><span class="sub">${T[c].a}</span></summary>${c==="STATUS"?`<button class="bt p act" data-a="lote">Atualizar todas de uma vez</button>`:""}${tab(["Data","Fornecedor","Inspetor","Relatório","BM",""],l.map(p=>`<tr><td class="nw">${br(p.data)}</td><td>${esc(p.forn)}<small>${esc(p.pacote)}</small></td><td>${esc(nm(p.inspetor))}</td><td class="mono">${esc(p.num||"—")}</td><td class="nw">${bmN(p.bm)}</td><td class="r act">${botao(c,p)}</td></tr>`))}</details>`}).join("");
+ const ins={};A.linhas.filter(l=>l.status==="Executado"||l.pend.includes("STATUS")).forEach(l=>{const o=ins[l.inspetor]=ins[l.inspetor]||{e:0,r:0,v:0,n:0};if(l.status==="Executado"){o.e++;o.r+=l.mo-l.liberado;if(l.pend.includes("SEM_RELATORIO"))o.n++}else o.v++});
+ const prox=A.linhas.filter(l=>l.status==="Agendado"&&l.data>=A.hoje).sort((a,b)=>a.data.localeCompare(b.data));
+ return`<div class="kp">${kpi(esc(CB.titulo),rs(tt),`${rs(li)} liberado · ${rs(sum(bmsC,b=>b.retido))} retido`)}${kpi("Bloqueios da cobrança",blc.length,`em ${CB.bms.map(bmN).join(", ")}`)}${kpi("Visitas passadas sem número RI",feitosSem.length,`${livres} livres no total · faltam ${falt} nos pacotes sem saldo`)}${kpi("Diárias com status vencido",g("STATUS").length,"executou, remarcou ou cancelou?")}${kpi("Arquivos na ENTRADA",E.length,E.length?"aguardando sua conferência":"nada a conferir")}</div>
+ <div class="g2"><section class="card"><h2>Depende de você</h2><p class="cs">Itens que impedem cobrar vêm primeiro. Clique para ver as visitas.</p>${blk(Object.keys(T).filter(c=>T[c].b))||vazio("Nenhum bloqueio.")}
+ <h2 style="margin-top:18px">Conferir (não bloqueia)</h2>${blk(Object.keys(T).filter(c=>!T[c].b))||vazio("Nada a conferir.")}</section>
+ <div><section class="card"><h2>Por inspetor</h2><p class="cs">Valor retido = diárias sem relatório recebido.</p>${tab(["Inspetor","#Diárias","#Sem relatório","#Status vencido","#Retido"],Object.entries(ins).sort((a,b)=>b[1].r-a[1].r||b[1].v-a[1].v).map(([k,o])=>`<tr><td>${esc(nm(k))}</td><td class="r">${o.e}</td><td class="r">${o.n||"–"}</td><td class="r">${o.v||"–"}</td><td class="r">${o.r?rs(o.r):"–"}</td></tr>`))}</section>
+ <section class="card"><h2>Próximas visitas</h2><p class="cs">Entregue o número antes da visita.</p>${tab(["Data","Fornecedor","Inspetor","Número RI"],prox.slice(0,12).map(l=>`<tr><td class="nw">${br(l.data)}</td><td>${esc(l.forn)}<small>${esc(l.pacote)}</small></td><td>${esc(nm(l.inspetor))}</td><td class="mono">${l.ri?esc(l.ri):`<button class="bt act" data-a="entregar" data-k="${l.chave}">Entregar número</button>`}</td></tr>`),"Nenhuma visita futura na MASTER.")}</section></div></div>`}
+function botao(c,p){const l=LIN[p.id],b=(a,t,k)=>`<button class="bt" data-a="${a}" data-k="${k}">${t}</button>`;
+ if(c==="STATUS")return b("diaria","Atualizar",p.id);if(c==="SEM_RI")return b("entregar","Entregar número",l.chave);if(c==="SEM_ENVIO"||c==="REENVIAR")return b("enviar","Registrar envio",l.chave);
+ if(c==="SEM_RELATORIO"||c==="ADEQUAR")return b("cobrar","Texto de cobrança",l.chave);return""}
+
+function numeros(){
+ const l=A.ris.filter(r=>(!F.ris||r.status===F.ris)&&(!F.rip||r.pacote===F.rip)&&(!F.riq||JSON.stringify(r).toLowerCase().includes(F.riq.toLowerCase())));
+ const ct=s=>A.ris.filter(r=>r.status===s).length,sf=A.saldo.filter(s=>s.faltam);
+ return`<div class="kp">${["Disponível","Número enviado","Recebido","Enviado ao cliente"].map(s=>kpi(s,ct(s),"números RI")).join("")}</div>${A.alertas_ri.map(t=>`<div class="av">${esc(t)}</div>`).join("")}
+ <section class="card"><h2>Números RI Vale</h2><p class="cs">Um número para cada relatório de visita.</p><div class="fl"><select data-f="ris" aria-label="Status">${op(Object.keys(cls).slice(0,4),F.ris,"Todos os status")}</select><select data-f="rip" aria-label="Pacote">${op([...new Set(A.ris.map(r=>r.pacote))].sort(),F.rip,"Todos os pacotes")}</select><input data-f="riq" placeholder="Buscar número, inspetor, fornecedor" value="${esc(F.riq)}" style="width:260px"></div>
+ ${tab(["Pacote","Número RI Vale","Equipamento","Área","Inspetor","Data do trabalho","Status","Enviado ao cliente",""],l.map(r=>`<tr><td>${esc(r.pacote)}</td><td class="mono">${esc(r.ri)}${r.ref?`<small>antes ${esc(r.ref)}</small>`:""}</td><td>${esc(r.equip)}</td><td>${esc(r.area)}<small>${esc(r.area_oficial)}</small></td><td>${esc(r.resp?nm(r.resp):"—")}<small>${esc(r.forn)}</small></td><td>${r.datas.map(dm).join(", ")||"—"}</td><td>${et(r.status)}<small>${r.num_em?"número em "+dm(r.num_em):""}${r.receb?" · recebido "+dm(r.receb):""}</small></td><td class="nw">${br(r.envio)||"—"}</td><td class="r act">${r.status==="Disponível"?`<button class="bt" data-a="entregarRI" data-k="${esc(r.ri)}">Entregar</button>`:r.status==="Número enviado"?`<button class="bt" data-a="liberar" data-k="${esc(r.ri)}">Desfazer</button>`:""}</td></tr>`),"Nenhum número neste filtro.")}</section>
+ <div class="g2"><section class="card"><h2>Visitas ainda sem número RI</h2><p class="cs">Mais recentes primeiro. As que têm RD precisam ser adequadas para RI.</p>${tab(["Visita","Fornecedor","Inspetor","Número antigo","Situação",""],semRI.map(r=>`<tr><td>${esc(r.periodo)}</td><td>${esc(r.forn)}<small>${esc(r.pacote)}</small></td><td>${esc(nm(r.inspetor))}</td><td class="mono">${esc(r.rd||"—")}</td><td>${bg(r.status==="Vencido"?"Status vencido":r.status,r.status==="Executado"?"g":r.status==="Vencido"?"c":"")}</td><td class="r act"><button class="bt" data-a="entregar" data-k="${r.chave}">Entregar número</button></td></tr>`),"Todas as visitas têm número.")}</section>
+ <section class="card"><h2>Saldo por pacote</h2><p class="cs">O que pedir à Vale. "Agora" = visitas já feitas ou com data vencida.</p>${tab(["Pacote","#Livres","#Precisa agora","#Futuras","#Faltam"],A.saldo.map(s=>`<tr><td>${esc(s.pacote)}<small>${esc(s.equip)}</small></td><td class="r">${s.livres}</td><td class="r">${s.feitos}</td><td class="r">${s.futuros}</td><td class="r">${s.faltam?bg(s.faltam,s.faltam_agora?"c":"w"):bg("ok","g")}</td></tr>`))}${sf.length?`<div style="margin-top:12px"><button class="bt" data-a="pedir">Texto para pedir números à Vale</button></div>`:""}</section></div>`}
+
+function relat(){
+ const l=A.relatorios.filter(r=>!F.rs||r.etapa===F.rs).sort((a,b)=>b.datas.at(-1).localeCompare(a.datas.at(-1)));
+ return`<section class="card"><h2>Relatórios de visita</h2><p class="cs">Do número ao envio. A data do trabalho vem da MASTER.</p><div class="fl"><select data-f="rs" aria-label="Etapa">${op(["Sem número","Número enviado","Recebido","Enviado ao cliente"],F.rs,"Todas as etapas")}</select></div>
+ ${tab(["Relatório","Fornecedor","Inspetor","Data do trabalho","Etapa","Rev.","Recebido em","Enviado ao cliente","Prazo",""],l.map(r=>`<tr><td class="mono">${esc(r.ri||r.rd||"—")}${r.adequar?`<small>adequar ${esc(r.rd)}</small>`:""}</td><td>${esc(r.forn)}<small>${esc(r.pacote)} ${esc(r.equip)}</small></td><td>${esc(nm(r.inspetor))}</td><td>${esc(r.periodo)}${r.status!=="Executado"?`<small>${r.status==="Vencido"?"status vencido":"programada"}</small>`:""}</td><td>${et(r.etapa)}</td><td>${r.rev??"—"}</td><td class="nw">${br(r.recebido_em)||(r.recebido?"sem data":"—")}</td><td class="nw">${br(r.envio)||"—"}</td><td>${r.envio?(r.fora?bg(pl(r.dias_envio,"dia","dias"),"w"):bg("no prazo","g")):"—"}</td><td class="r act">${r.recebido&&(!r.envio||r.etapa==="Recebido")?`<button class="bt" data-a="enviar" data-k="${r.chave}">Registrar envio</button>`:!r.ri?`<button class="bt" data-a="entregar" data-k="${r.chave}">Entregar número</button>`:""}</td></tr>`))}</section>`}
+
+const ETP=["Convocação","Custo previsto","Execução","Número RI","Recebido","Enviado","Despesa","BM"];
+function conf(){
+ const l=A.linhas.filter(x=>(!F.cbm||x.bm==F.cbm)&&(!F.ci||x.inspetor===F.ci)&&(!F.cp||x.pend.length));
+ return`<section class="card"><h2>Conferência com a MASTER, diária por diária</h2><p class="cs">Barras, na ordem: ${ETP.join(" → ")}. Laranja = onde parou.</p><div class="fl"><select data-f="cbm" aria-label="BM">${op(A.bms.map(b=>[b.bm,bmN(b.bm)]),F.cbm,"Todos os BMs")}</select><select data-f="ci" aria-label="Inspetor">${op([...new Set(A.linhas.map(x=>x.inspetor))].filter(Boolean).sort(),F.ci,"Todos os inspetores")}</select><select data-f="cp" aria-label="Pendência">${op([["1","Só com pendência"]],F.cp,"Todas as diárias")}</select></div>
+ ${tab(["Data","Fornecedor","Inspetor","Etapas","Pendências","BM","#Previsto","#Mão de obra","#Despesa",""],l.map(x=>{const i=x.etapas.indexOf(false);return`<tr><td class="nw">${br(x.data)}</td><td>${esc(x.forn)}<small>${esc(x.pacote)} · ${esc(x.ticket)}</small></td><td>${esc(nm(x.inspetor))}</td><td>${x.etapas.length?`<div class="dots" role="img" aria-label="${ETP.map((e,j)=>e+": "+(x.etapas[j]?"ok":"falta")).join(", ")}">${x.etapas.map((v,j)=>`<i class="${v?"on":j===i?"stop":""}" title="${ETP[j]}: ${v?"ok":"falta"}"></i>`).join("")}</div>`:bg(x.status)}<small class="mono">${esc(x.ri||x.rd)}</small></td><td>${x.pend.map(c=>`<div style="color:var(${T[c].b?"--crit":"--t2"})">${T[c].t}</div>`).join("")||"—"}</td><td class="nw">${bmN(x.bm)}</td><td class="r">${rs(x.custo_prev)}${x.previsto==null&&x.etapas.length?"<small>sem despesa prevista</small>":""}</td><td class="r">${rs(x.mo)}</td><td class="r">${rs(x.despesa)}</td><td class="r act"><button class="bt" data-a="diaria" data-k="${x.id}">Editar</button></td></tr>`}),"Nenhuma diária neste filtro.")}</section>`}
+
+function bm(){
+ const S=k=>sum(bmsC,b=>b[k]),bl=S("bloqueios"),parc=bmsC.filter(b=>b.fim>CB.corte),semP=S("sem_previsto"),sd=A.pendencias.filter(p=>p.cod==="SEM_DESPESA"&&naCob(p)).length;
+ const lin=b=>`<tr><td><b>${bmN(b.bm)}</b><small>${br(b.inicio)} a ${br(b.fim)}</small></td><td class="r">${b.exec}</td><td class="r">${b.agend}</td><td class="r">${rs(b.previsto)}</td><td class="r">${rs(b.mo)}</td><td class="r">${rs(b.despesas)}</td><td class="r"><b>${rs(b.total)}</b></td><td class="r">${rs(b.liberado)}</td><td class="r">${rs(b.retido)}</td><td>${bg(b.situacao,b.postado?"g":b.bloqueios?"c":b.exec?"g":"")}<small>${b.postado?br(b.postado)+" · "+esc(b.protocolo):pl(b.indicadores,"indicador","indicadores")}</small></td></tr>`;
+ const H=["BM","#Executadas","#Agendadas","#Previsto","#Mão de obra","#Despesas","#Total","#Liberado","#Retido","Situação"];
+ return`${parc.length?`<div class="av">${parc.map(b=>`${bmN(b.bm)} só fecha em ${br(b.fim)}. Nesta cobrança entra até ${br(CB.corte)}; o que vier depois fica para a próxima.`).join(" ")} A data de corte fica no config.json.</div>`:""}
+ <section class="card"><h2>${esc(CB.titulo)}</h2><p class="cs">${bl?`${pl(bl,"bloqueio","bloqueios")} a resolver antes de postar.`:"Sem bloqueios."} Atraso de entrega já ocorrido não bloqueia; é só indicador.</p>${tab(H,[...bmsC.map(lin),`<tr class="tot"><td>Total</td>${["exec","agend"].map(k=>`<td class="r">${S(k)}</td>`).join("")}${["previsto","mo","despesas","total","liberado","retido"].map(k=>`<td class="r">${rs(S(k))}</td>`).join("")}<td></td></tr>`])}
+ ${semP||sd?`<div class="av" style="margin-top:14px">${sd?pl(sd,"visita executada com deslocamento está","visitas executadas com deslocamento estão")+" sem nenhuma despesa lançada. ":""}${semP?pl(semP,"diária está","diárias estão")+" sem despesa prevista, então o previsto mostra só mão de obra.":""}</div>`:""}
+ <div class="fl act" style="margin:14px 0 0"><button class="bt p" data-a="cobranca">Gerar planilha de cobrança</button><button class="bt" data-a="postar" ${bl?"disabled title='Há bloqueios'":""}>Registrar postagem</button></div></section>
+ <section class="card"><h2>O que falta para cobrar</h2>${tab(["BM","Data","Fornecedor","Inspetor","Pendência","O que fazer",""],A.pendencias.filter(p=>p.bloqueia&&naCob(p)).sort((a,b)=>a.data.localeCompare(b.data)).map(p=>`<tr><td class="nw">${bmN(p.bm)}</td><td class="nw">${br(p.data)}</td><td>${esc(p.forn)}</td><td>${esc(nm(p.inspetor))}</td><td>${T[p.cod].t}</td><td>${T[p.cod].a}</td><td class="r act">${botao(p.cod,p)}</td></tr>`),"Nada bloqueando.")}</section>`}
+
+const link=a=>X.token?`<a href="/ENTRADA/${encodeURIComponent(a)}" target="_blank" rel="noopener">${esc(a)}</a>`:esc(a);
+function entrada(){
+ const N={relatorio:"Relatório",despesa:"Despesa",email:"E-mail de envio",planilha:"Planilha de números RI",ignorado:"Não usado"};
+ return`<section class="card"><h2>Pasta ENTRADA</h2><p class="cs">Coloque aqui PDFs de relatório, comprovantes, e-mails de envio (.eml ou .msg) e a planilha de números. Depois clique em "Reler pasta e planilhas". A leitura é pista: abra o arquivo antes de gravar.</p>
+ ${tab(["Arquivo","Tipo","O que foi lido","Conferência",""],E.map((e,i)=>{const l=e.tipo==="relatorio"?`<span class="mono">${esc(e.num||"número não lido")}</span><small>${esc([e.inspetor&&nm(e.inspetor),e.forn,e.rev!=null?"Rev. "+e.rev:"",e.datas.map(dm).slice(0,6).join(", ")].filter(Boolean).join(" · "))}</small>`:e.tipo==="despesa"?`${e.valor!=null?rs(e.valor):"valor não lido"}<small>${esc([br(e.data)||"data não lida",e.categoria,"confiança "+e.confianca].filter(Boolean).join(" · "))}</small>`:e.tipo==="email"?`${esc(e.assunto||"sem leitura do conteúdo")}<small>${br(e.data)}</small>`:"—";
+ const a={relatorio:["receber","Receber"],despesa:["despesa","Lançar despesa"],planilha:["importar","Importar números"]}[e.tipo];
+ return`<tr><td>${link(e.arquivo)}</td><td>${N[e.tipo]}</td><td>${l}</td><td>${e.achados.map(x=>`<div>${bg(x.n==="BLOQUEIA"?"Bloqueia":x.n==="OK"?"Ok":"Conferir",x.n==="BLOQUEIA"?"c":x.n==="OK"?"g":"w")} ${esc(x.t)}</div>`).join("")||"—"}</td><td class="r act">${a?`<button class="bt" data-a="${a[0]}" data-k="${i}">${a[1]}</button>`:e.tipo==="email"?"<small>use em Registrar envio</small>":""}</td></tr>`}),"Pasta vazia.")}</section>`}
+
+const AB={hoje:["Hoje",hoje],num:["Numeração RI",numeros],rel:["Relatórios",relat],conf:["Conferência",conf],bm:["BM e cobrança",bm],ent:["Entrada",entrada],eq:["Painel da equipe",()=>`<iframe src="PAINEL_EQUIPE.html" title="Painel da equipe, sem valores"></iframe>`]};
+const cont={hoje:A.pendencias.filter(p=>p.bloqueia).length,num:feitosSem.length,ent:E.length};
+let ab=AB[location.hash.slice(1)]?location.hash.slice(1):"hoje";
+function nav(){$("#nav").innerHTML=Object.entries(AB).map(([k,v])=>`<button role="tab" aria-selected="${k===ab}" data-t="${k}">${v[0]}${cont[k]?`<span class="n">${cont[k]}</span>`:""}</button>`).join("")}
+function render(){nav();$("#m").innerHTML=AB[ab][1]()}
+$("#nav").onclick=e=>{const b=e.target.closest("button");if(b){ab=b.dataset.t;history.replaceState(null,"","#"+ab);render()}};
+$("#m").addEventListener("change",e=>{const f=e.target.dataset.f;if(f&&f!=="riq"){F[f]=e.target.value;render()}});
+$("#m").addEventListener("input",e=>{if(e.target.dataset.f==="riq"){F.riq=e.target.value;const p=e.target.selectionStart;render();const i=$('[data-f=riq]');i.focus();i.setSelectionRange(p,p)}});
+
+// ---------- diálogos: formulário → prévia → gravar
+const dl=$("#dl");
+async function api(p,b){let r;try{r=await fetch(p,{method:"POST",headers:{"Content-Type":"application/json","X-Token":X.token},body:JSON.stringify(b)})}catch(e){throw Error("O sistema foi encerrado. Abra de novo pelo ABRIR PAINEL.")}const j=await r.json();if(!r.ok)throw Error(j.erro||"Falha");return j}
+const recarrega=()=>location.reload();
+function form(tit,sub,campos,acao,ler){
+ dl.innerHTML=`<h2>${tit}</h2><p class="cs">${sub||""}</p><form method="dialog"><div id="cp">${campos}</div><label class="ck" id="fz" hidden><input type="checkbox" name="forcar"> <span>Conferi a divergência e quero seguir mesmo assim</span></label><div id="pv" aria-live="polite"></div><div class="ft"><button class="bt" type="button" id="cn">Cancelar</button><button class="bt p" type="submit" id="ok">Ver prévia</button></div></form>`;
+ const f=dl.querySelector("form"),pv=$("#pv"),ok=$("#ok");let pronto=null;
+ $("#cn").onclick=()=>dl.close();
+ const zera=()=>{pronto=null;ok.textContent="Ver prévia";pv.innerHTML=""};
+ f.addEventListener("input",zera);
+ f.onsubmit=async e=>{e.preventDefault();ok.disabled=true;const d={...ler(f),forcar:f.forcar.checked};
+  try{if(!pronto){const r=await api("/api/previa",{acao,dados:d});pronto=d;pv.innerHTML=`<div class="pv"><b>O que será gravado</b><ul>${r.textos.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>${r.avisos.length?`<b style="color:var(--warn)">Atenção</b><ul>${r.avisos.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:""}</div>`;ok.textContent="Gravar"}
+  else{const r=await api("/api/executar",{acao,dados:pronto});if(r.mensagem)texto("Gravado. Mensagem para o inspetor",r.mensagem,true);else recarrega();return}}
+  catch(x){zera();pv.innerHTML=`<div class="av c" style="margin-top:12px">${esc(x.message)}</div>`;if(/bloqueia|é do pacote|Já existe despesa/.test(x.message))$("#fz").hidden=false}
+  ok.disabled=false};
+ if(!dl.open)dl.showModal()}
+function texto(t,m,rl){dl.innerHTML=`<h2>${t}</h2><textarea rows="15" id="tx">${esc(m)}</textarea><div class="ft"><button class="bt p" id="cc">Copiar</button><button class="bt" id="fc">Fechar</button></div>`;
+ $("#cc").onclick=async()=>{try{await navigator.clipboard.writeText($("#tx").value)}catch(e){$("#tx").select();document.execCommand("copy")}$("#cc").textContent="Copiado"};
+ $("#fc").onclick=()=>dl.close();if(rl)dl.addEventListener("close",recarrega,{once:true});if(!dl.open)dl.showModal()}
+const dt=(n,l,v)=>`<label>${l}<input type="date" name="${n}" value="${v||""}" max="${A.hoje}" required></label>`;
+const pac=s=>/^(PF)?[- ]?\d{3,4}/i.test(s)?[...s.matchAll(/\d{3,4}/g)].map(x=>x[0].padStart(4,"0")):[];
+function dEntregar(ri,ch){
+ const liv=A.ris.filter(r=>r.status==="Disponível");if(!liv.length)return texto("Sem números livres","Não há número RI disponível. Peça novos números à Vale.");
+ let vis=semRI.filter(r=>r.inspetor);if(ri){const p=A.ris.find(r=>r.ri===ri).pacote;vis=[...vis.filter(r=>pac(r.pacote).includes(p)),...vis.filter(r=>!pac(r.pacote).includes(p))]}
+ if(!vis.length)return texto("Nenhuma visita sem número","Todas as visitas com inspetor já têm número RI.");
+ if(ch&&!vis.some(r=>r.chave===ch))return texto("Falta o inspetor","Esta diária está sem inspetor. Informe na aba PROGRAMACAO da MASTER e releia o painel.");
+ ch=ch||vis[0].chave;const ps=pac(REL[ch].pacote),ord=[...liv.filter(r=>ps.includes(r.pacote)),...liv.filter(r=>!ps.includes(r.pacote))];
+ form("Entregar número RI","Um número para um relatório de visita.",`<label>Visita<select name="v">${op(vis.map(r=>[r.chave,`${r.periodo} · ${r.forn} ${r.pacote} · ${nm(r.inspetor)}${r.rd?" · "+r.rd:""}`]),ch)}</select></label><div id="ds"></div><label>Número RI<select name="ri">${op(ord.map(r=>[r.ri,`${r.ri} · ${r.pacote} ${r.equip}`]),ri||ord[0].ri)}</select></label>${dt("data","Entregue ao inspetor em",A.hoje)}`,"entregar",f=>({ri:f.ri.value,data:f.data.value,ids:[...f.querySelectorAll("[name=id]:checked")].map(c=>+c.value)}));
+ const mostra=()=>{const r=REL[dl.querySelector("[name=v]").value],ir=r.rd?[r]:semRI.filter(q=>!q.rd&&q.ticket===r.ticket&&q.inspetor===r.inspetor&&q.pacote===r.pacote);$("#ds").innerHTML=`<label>Diárias que este relatório cobre</label>`+ir.flatMap(q=>q.ids).sort((a,b)=>a-b).map(i=>`<label class="ck" style="margin:3px 0"><input type="checkbox" name="id" value="${i}" ${r.ids.includes(i)?"checked":""}> <span>${br(LIN[i].data)} · ${LIN[i].status}</span></label>`).join("")};
+ mostra();dl.querySelector("[name=v]").onchange=()=>{const v=dl.querySelector("[name=v]").value;dEntregar(ri,v)}}
+const AC={
+ entregar:k=>dEntregar(null,k),entregarRI:k=>dEntregar(k,null),
+ liberar:k=>form("Desfazer entrega",`${esc(k)} volta a ficar disponível.`,"","liberar",()=>({ri:k})),
+ receber:k=>{const e=E[k];form("Receber relatório",link(e.arquivo),`<label>Número do relatório<input name="num" value="${esc(e.num)}" required></label><label>Revisão<input name="rev" type="number" min="0" value="${e.rev??0}" required></label>${dt("data","Recebido pela SGS em",A.hoje)}<label class="ck"><input type="checkbox" name="cf"> <span>Abri o PDF e conferi número, área, datas, fotos, revisões e assinaturas nas páginas</span></label>`,"receber",f=>({arquivo:e.arquivo,num:f.num.value,rev:f.rev.value,data:f.data.value,conferido:f.cf.checked}));if(e.bloqueia)$("#fz").hidden=false},
+ enviar:k=>{const r=REL[k],ps=E.filter(e=>e.tipo==="email"||e.tipo==="despesa"||e.tipo==="relatorio"),m=E.find(e=>e.tipo==="email"&&(e.nums||[]).some(n=>n===r.ri||n===r.rd));
+  form("Registrar envio ao cliente",`${esc(r.num)} · ${esc(r.forn)} · visita de ${esc(r.periodo)}`,`${dt("data","Enviado em",m?.data||"")}<label>Comprovante na pasta ENTRADA<select name="arq">${op(ps.map(e=>e.arquivo),m?.arquivo,"Nenhum arquivo: descrever abaixo")}</select></label><label>Ou descreva a prova (assunto e destinatário)<input name="prova"></label>`,"enviar",f=>({chave:k,data:f.data.value,arquivo:f.arq.value,prova:f.prova.value}))},
+ diaria:k=>{const l=LIN[k];form("Editar diária",`${esc(l.forn)} · ${br(l.data)} · ${esc(nm(l.inspetor))}`,`<label>Status<select name="s">${op(["Agendado","Executado","Cancelado","Remarcado"],l.status)}</select></label><label>Despesa prevista (R$)<input name="p" inputmode="decimal" value="${l.previsto==null?"":l.previsto.toFixed(2).replace(".",",")}" placeholder="Ex.: 350,00"></label>`,"diaria",f=>({id:+k,status:f.s.value,previsto:f.p.value}))},
+ lote:()=>{const l=A.pendencias.filter(p=>p.cod==="STATUS").sort((a,b)=>a.data.localeCompare(b.data));form("Atualizar status vencidos","Altere só as que você confirmou. As demais ficam como estão.",l.map(p=>`<label>${br(p.data)} · ${esc(p.forn)} · ${esc(nm(p.inspetor))}<select name="s" data-id="${p.id}">${op([["","Ainda não confirmei"],"Executado","Cancelado","Remarcado"],"")}</select></label>`).join(""),"lote",f=>({itens:[...f.querySelectorAll("[name=s]")].filter(x=>x.value).map(x=>({id:+x.dataset.id,status:x.value}))}))},
+ despesa:k=>{const e=E[k],vs=A.linhas.filter(l=>l.etapas.length&&l.data<=A.hoje).sort((a,b)=>b.data.localeCompare(a.data)),cd=vs.filter(l=>l.data===e.data&&(!e.inspetor||l.inspetor===e.inspetor)),s=cd.length===1?cd[0]:null;
+  form("Lançar despesa",link(e.arquivo),`<label>Visita<select name="v">${op(vs.map(l=>[l.id,`${br(l.data)} · ${l.forn} · ${nm(l.inspetor)}`]),s?.id,"Escolha")}</select></label>${dt("data","Data do comprovante",e.data)}<label>Valor total pago (R$)<input name="val" required value="${e.valor!=null?e.valor.toFixed(2).replace(".",","):""}"></label><label>Tipo<select name="cat">${op([...new Set([...A.tipos_despesa,e.categoria].filter(Boolean))],e.categoria,"Escolha")}</select></label><label>Descrição<input name="desc" required placeholder="Ex.: Uber hotel até fornecedor"></label>`,"despesa",f=>({arquivo:e.arquivo,id:f.v.value,data:f.data.value,valor:f.val.value,categoria:f.cat.value,desc:f.desc.value}))},
+ importar:k=>form("Importar números RI",esc(E[k].arquivo),"","importar_ri",()=>({arquivo:E[k].arquivo})),
+ postar:()=>form("Registrar postagem do BM","Grava data, protocolo e valor na aba BM_CONTROLE.",bmsC.filter(b=>!b.postado&&b.exec).map(b=>`<label class="ck"><input type="checkbox" name="b" value="${b.bm}" checked> <span>${bmN(b.bm)} · ${rs(b.total)}</span></label>`).join("")+dt("data","Postado em",A.hoje)+`<label>Protocolo ou folha de medição<input name="prot" required></label>`,"postar",f=>({bms:[...f.querySelectorAll("[name=b]:checked")].map(c=>+c.value),data:f.data.value,protocolo:f.prot.value})),
+ cobranca:async()=>{try{const r=await api("/api/cobranca",{});dl.innerHTML=`<h2>Planilha gerada</h2><p>Está na pasta do sistema, em:</p><p class="mono" style="white-space:normal">${esc(r.arquivo)}</p><p class="cs">A aba Pendencias é interna. Remova antes de enviar ao cliente.</p><div class="ft"><a class="bt p" style="text-decoration:none" href="/${r.arquivo.split("/").map(encodeURIComponent).join("/")}">Baixar</a><button class="bt" onclick="dl.close()">Fechar</button></div>`;dl.showModal()}catch(x){texto("Não foi possível gerar",x.message)}},
+ cobrar:k=>{const r=REL[k];texto("Cobrança ao inspetor",`Prezado(a) ${nm(r.inspetor)},\n\n${r.adequar?`Ainda não recebi a versão adequada do relatório ${r.rd}, que passa a ter o número ${r.ri}.`:`Ainda não recebi o relatório da visita de ${r.periodo} ao fornecedor ${r.forn} (${r.pacote}).`}\n\n${r.ri?`Número a usar: ${r.ri}`:"O número RI será enviado em seguida."}\nTicket SGS: ${r.ticket}\n\nPor favor, envie o PDF hoje. ${r.adequar?"":"Sem o relatório, a diária não pode ser cobrada do cliente. "}Se houver algum impedimento, me avise ainda hoje.\n`)},
+ pedir:()=>texto("Pedido de números à Vale",`Prezados,\n\nPara emitir os relatórios com o prefixo RI, precisamos de novos números para os pacotes abaixo, considerando um número por relatório de visita:\n\n${A.saldo.filter(s=>s.faltam).map(s=>`- ${s.pacote}${s.equip?" ("+s.equip+")":""}: ${s.faltam} número(s)${s.faltam_agora?`, ${s.faltam_agora} para visitas já realizadas ou previstas até hoje`:""}`).join("\n")}\n\nPodem nos enviar a numeração com a respectiva área/projeto?\n`)};
+$("#m").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b)AC[b.dataset.a](b.dataset.k)});
+render();
+</script></body></html>

@@ -1,0 +1,6 @@
+{
+  "master": "MASTER_Controle.xlsx",
+  "controle_ri": "CONTROLE_RI.xlsx",
+  "areas": "Areas.xlsx",
+  "cobranca": {"titulo": "Cobrança consolidada", "bms": [1, 2, 3], "corte": "2030-01-31"}
+}

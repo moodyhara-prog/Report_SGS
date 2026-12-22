@@ -1,0 +1,13 @@
+__pycache__/
+.pytest_cache/
+*.xlsx
+*.pdf
+*.zip
+config.json
+ENTRADA/
+RELATORIOS/
+DESPESAS/
+BACKUPS/
+COBRANCA/
+PAINEL_*.html
+modelo/
